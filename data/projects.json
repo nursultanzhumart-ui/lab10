@@ -1,0 +1,8 @@
+[
+    { "id": 1, "title": "Portfolio Website", "description": "A personal portfolio website built with clean HTML and CSS to showcase projects and skills.", "category": "html-css" },
+    { "id": 2, "title": "Simple Calculator", "description": "An interactive calculator application built with vanilla JavaScript for basic arithmetic operations.", "category": "javascript" },
+    { "id": 3, "title": "Landing Page", "description": "A modern responsive landing page designed with HTML and CSS featuring a hero section.", "category": "html-css" },
+    { "id": 4, "title": "To-Do List App", "description": "A task management application with add, delete, and complete functionality using JavaScript.", "category": "javascript" },
+    { "id": 5, "title": "Quiz Game", "description": "An interactive quiz game with multiple-choice questions, scoring, and timer.", "category": "javascript" },
+    { "id": 6, "title": "Blog Layout", "description": "A clean blog page layout built using CSS Grid for a structured content presentation.", "category": "css-grid" }
+]

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhumart Nursultan — Cookies & Security Portfolio (Lab 9)</title>
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Main Interactive Script with Defer -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ==================== VISITOR GREETING BANNER ==================== -->
+    <div id="greeting" class="alert alert-info text-center m-0 py-2 rounded-0 border-0 fw-semibold" style="display: none;"></div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-md navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">Zhumart N.</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#add-project-section">Add Project</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact-section">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#comment-section">Comments</a>
+                    </li>
+                    <li class="nav-item ms-md-3 mt-2 mt-md-0">
+                        <button id="theme-toggle" class="btn btn-outline-light btn-sm" aria-label="Toggle dark theme">
+                            🌙 Theme
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="hero" class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-12 col-md-7">
+                <h1 class="fw-bold mb-3">Hi, I'm Zhumart Nursultan</h1>
+                <p class="lead text-muted hero-lead-text">I am 19 years old and I live in Almaty, Kazakhstan. I am a second year student at Narxoz University studying Digital Management and Design. I am passionate about creating clean and simple web pages.</p>
+            </div>
+            <div class="col-12 col-md-5 text-center mt-4 mt-md-0">
+                <img src="https://placehold.co/160x160/1e1b3a/white?text=ZN"
+                     alt="Zhumart Nursultan"
+                     class="hero-photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="projects-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-4">My Projects</h2>
+            
+            <!-- Category Filter Buttons -->
+            <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                <button class="btn btn-primary filter-btn active" data-category="all" aria-pressed="true">All</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="html-css" aria-pressed="false">HTML/CSS</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="javascript" aria-pressed="false">JavaScript</button>
+                <button class="btn btn-outline-primary filter-btn" data-category="css-grid" aria-pressed="false">CSS Grid</button>
+            </div>
+
+            <!-- Projects Grid (Rendered dynamically via JavaScript) -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="projects-grid">
+                <!-- Dynamically populated with JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADD PROJECT SECTION ==================== -->
+    <section id="add-project-section" class="py-5 bg-light border-top border-bottom add-project-section">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-4">Add New Project</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <form id="add-project-form" class="bg-white p-4 rounded shadow-sm" novalidate>
+                        <div class="mb-3">
+                            <label for="proj-title" class="form-label">Project Title *</label>
+                            <input type="text" class="form-control" id="proj-title" required minlength="3" placeholder="Enter project title">
+                            <span id="proj-title-error" class="error-message" role="alert" hidden>Title must be at least 3 characters.</span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="proj-desc" class="form-label">Description *</label>
+                            <textarea class="form-control" id="proj-desc" rows="3" required minlength="10" placeholder="Enter short description"></textarea>
+                            <span id="proj-desc-error" class="error-message" role="alert" hidden>Description must be at least 10 characters.</span>
+                        </div>
+                        <div class="mb-3">
+                            <label for="proj-category" class="form-label">Category *</label>
+                            <select class="form-select" id="proj-category" required>
+                                <option value="" disabled selected>Choose category...</option>
+                                <option value="html-css">HTML/CSS</option>
+                                <option value="javascript">JavaScript</option>
+                                <option value="css-grid">CSS Grid</option>
+                            </select>
+                            <span id="proj-category-error" class="error-message" role="alert" hidden>Please select a category.</span>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Add Project</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS SECTION ==================== -->
+    <section id="skills" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-4">My Skills</h2>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <div class="skill-item">
+                    <span class="skill-icon">🌐</span>
+                    HTML5
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">🎨</span>
+                    CSS3
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">⚡</span>
+                    JavaScript
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">🖌️</span>
+                    Figma
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">📷</span>
+                    Photoshop
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">💻</span>
+                    VS Code
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">🐙</span>
+                    GitHub
+                </div>
+                <div class="skill-item">
+                    <span class="skill-icon">📱</span>
+                    Responsive
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact-section" class="contact-section py-5">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-4">Contact Me</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <form id="contact-form" method="POST" action="#" enctype="application/x-www-form-urlencoded" novalidate>
+                        
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full Name <span aria-hidden="true">*</span></label>
+                            <input id="name" name="name" type="text" class="form-control" required minlength="2" aria-required="true" aria-invalid="false" aria-describedby="name-hint name-error">
+                            <div id="name-hint" class="form-text">At least 2 characters.</div>
+                            <span id="name-error" class="error-message" role="alert" hidden>Please enter your name (at least 2 characters).</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address <span aria-hidden="true">*</span></label>
+                            <input id="email" name="email" type="email" class="form-control" required aria-required="true" aria-invalid="false" aria-describedby="email-hint email-error">
+                            <div id="email-hint" class="form-text">We'll never share your email with anyone else.</div>
+                            <span id="email-error" class="error-message" role="alert" hidden>Please enter a valid email address.</span>
+                        </div>
+
+                        <!-- Subject -->
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject <span aria-hidden="true">*</span></label>
+                            <input id="subject" name="subject" type="text" class="form-control" required maxlength="120" aria-required="true" aria-invalid="false" aria-describedby="subject-hint subject-error">
+                            <div id="subject-hint" class="form-text">Maximum 120 characters.</div>
+                            <span id="subject-error" class="error-message" role="alert" hidden>Please enter a subject.</span>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label for="message" class="form-label mb-0">Message <span aria-hidden="true">*</span></label>
+                                <span id="char-counter" class="text-muted small" aria-live="polite">0/1000</span>
+                            </div>
+                            <textarea id="message" name="message" rows="5" class="form-control mt-1" required minlength="10" maxlength="1000" aria-required="true" aria-invalid="false" aria-describedby="message-hint message-error char-counter"></textarea>
+                            <div id="message-hint" class="form-text">Between 10 and 1000 characters.</div>
+                            <span id="message-error" class="error-message" role="alert" hidden>Please enter your message (at least 10 characters).</span>
+                        </div>
+
+                        <!-- Submit Button with Spinner -->
+                        <button type="submit" id="submit-btn" class="btn btn-primary w-100 py-2">
+                            <span id="btn-text">Send Message</span>
+                            <div id="btn-spinner" class="spinner-border spinner-border-sm ms-2" role="status" hidden>
+                                <span class="visually-hidden">Sending...</span>
+                            </div>
+                        </button>
+                    </form>
+
+                    <!-- Success Alert -->
+                    <div id="form-success" class="alert alert-success mt-3" role="alert" hidden>
+                        ✅ Your message has been sent successfully! Thank you.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== COMMENTS SECTION (XSS Protection demo) ==================== -->
+    <section id="comment-section" class="py-5 bg-light border-top border-bottom comment-section">
+        <div class="container">
+            <h2 class="section-title text-center fw-bold mb-4">Visitor Comments</h2>
+            
+            <div class="row justify-content-center mb-4">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <form id="comment-form" class="bg-white p-4 rounded shadow-sm">
+                        <div class="mb-3">
+                            <label for="comment-input" class="form-label">Leave a Comment (Safe against XSS)</label>
+                            <textarea id="comment-input" class="form-control" rows="3" required placeholder="Type your comment here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Submit Comment</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8 col-lg-6">
+                    <div id="comment-list" class="bg-white p-3 rounded shadow-sm border">
+                        <p class="text-muted text-center" id="no-comments">No comments yet. Be the first to write!</p>
+                        <!-- Comments will go here safely -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer text-center text-white py-4">
+        <p class="mb-1 fw-semibold">Zhumart Nursultan</p>
+        <p class="mb-1 small">&copy; 2026 All rights reserved.</p>
+        <p id="last-updated" class="mb-0 text-muted small">Last updated: --:--:--</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+/* ===== Base Transitions for Smooth Dark Mode Switch ===== */
+body, 
+section, 
+.card, 
+.skill-item, 
+.form-control, 
+.form-select,
+.navbar, 
+footer {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Navbar ===== */
+.navbar {
+    background-color: #1e1b3a !important;
+}
+
+/* ===== Greeting Banner ===== */
+#greeting {
+    background-color: #d1ecf1 !important;
+    color: #0c5460 !important;
+}
+
+/* ===== Hero Photo ===== */
+.hero-photo {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* ===== Projects Section ===== */
+.projects-section {
+    background-color: #f8fafc;
+}
+
+/* ===== Card Hover ===== */
+.card {
+    position: relative;
+    transition: transform 0.2s, background-color 0.3s, color 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.remove-btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+/* ===== Section Title ===== */
+.section-title {
+    color: #1e1b3a;
+}
+
+/* ===== Skill Items ===== */
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem 1rem;
+    border-radius: 0.75rem;
+    background: #f8f7ff;
+    font-size: 0.875rem;
+    text-align: center;
+    min-width: 8rem;
+}
+
+.skill-icon {
+    font-size: 2rem;
+}
+
+/* ===== Add Project Section ===== */
+.add-project-section {
+    background-color: #f1f5f9 !important;
+}
+
+/* ===== Contact & Comment Sections ===== */
+.contact-section {
+    background-color: #f8fafc;
+}
+
+.comment-section {
+    background-color: #f1f5f9 !important;
+}
+
+.comment-section #comment-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.comment-bubble {
+    background-color: #f8f9fa;
+    border-left: 4px solid #1e1b3a;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.comment-bubble:last-child {
+    margin-bottom: 0;
+}
+
+/* ===== Validation Styles ===== */
+.form-control:not(:focus):not([aria-invalid="false"]):invalid,
+.form-select:not(:focus):not([aria-invalid="false"]):invalid {
+    border-color: #EF4444;
+}
+
+.form-control:not(:focus):valid,
+.form-select:not(:focus):valid {
+    border-color: #16A34A;
+}
+
+.form-control[aria-invalid="true"],
+.form-select[aria-invalid="true"] {
+    border-color: #EF4444 !important;
+}
+
+.error-message {
+    color: #EF4444;
+    font-size: 0.85rem;
+    display: block;
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+.error-message[hidden] {
+    display: none;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+    background-color: #1e1b3a;
+}
+
+/* ==================== DARK MODE OVERRIDES ==================== */
+body.dark-mode {
+    background-color: #0f0f1a;
+    color: #f1f1f7;
+}
+
+body.dark-mode .text-muted,
+body.dark-mode .form-text {
+    color: #a0a0ba !important;
+}
+
+body.dark-mode #greeting {
+    background-color: #1a1a2e !important;
+    color: #a78bfa !important;
+    border-bottom: 1px solid #3b3b5c !important;
+}
+
+body.dark-mode .projects-section,
+body.dark-mode .contact-section {
+    background-color: #151526;
+}
+
+body.dark-mode .add-project-section,
+body.dark-mode .comment-section {
+    background-color: #1a1a2e !important;
+}
+
+body.dark-mode .add-project-section form,
+body.dark-mode .comment-section form,
+body.dark-mode .comment-section #comment-list {
+    background-color: #1d1d33 !important;
+    color: #ffffff;
+    border-color: #3b3b5c !important;
+}
+
+body.dark-mode .comment-bubble {
+    background-color: #262642;
+    color: #e2e2f0;
+    border-left-color: #7c3aed;
+}
+
+body.dark-mode .section-title {
+    color: #ffffff;
+}
+
+body.dark-mode .card {
+    background-color: #1d1d33;
+    color: #e2e2f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+}
+
+body.dark-mode .card-title {
+    color: #ffffff;
+}
+
+body.dark-mode .skill-item {
+    background-color: #1d1d33;
+    color: #ffffff;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #1d1d33;
+    border-color: #3b3b5c;
+    color: #ffffff;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background-color: #262642;
+    border-color: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 0 0 0.25rem rgba(124, 58, 237, 0.25);
+}
+
+body.dark-mode .btn-outline-primary {
+    color: #a78bfa;
+    border-color: #a78bfa;
+}
+
+body.dark-mode .btn-outline-primary:hover,
+body.dark-mode .btn-outline-primary:active {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+    color: #ffffff;
+}
+
+body.dark-mode .btn-primary {
+    background-color: #7c3aed;
+    border-color: #7c3aed;
+}
+
+body.dark-mode .btn-primary:hover,
+body.dark-mode .btn-primary:focus {
+    background-color: #6d28d9;
+    border-color: #6d28d9;
+}
